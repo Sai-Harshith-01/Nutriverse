@@ -1,0 +1,42 @@
+import React, { useState, useEffect } from 'react';
+import Navbar from './components/UI/Navbar';
+import Hero from './components/UI/Hero';
+import FoodGrid from './components/UI/FoodGrid';
+import Footer from './components/UI/Footer';
+import PopupCard from './components/UI/PopupCard';
+import { foodData } from './data/foodData';
+
+function App() {
+ const [darkMode, setDarkMode] = useState(false);
+ const [selectedFood, setSelectedFood] = useState(null);
+
+ useEffect(() => {
+  if (darkMode) {
+   document.documentElement.classList.add('dark');
+  } else {
+   document.documentElement.classList.remove('dark');
+  }
+ }, [darkMode]);
+
+ return (
+  <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-500 overflow-x-hidden">
+   <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+
+   <main>
+    <Hero foodData={foodData} onFoodClick={setSelectedFood} />
+    <FoodGrid foodData={foodData} onFoodClick={setSelectedFood} />
+   </main>
+
+   <Footer />
+
+   {selectedFood && (
+    <PopupCard
+     food={selectedFood}
+     onClose={() => setSelectedFood(null)}
+    />
+   )}
+  </div>
+ );
+}
+
+export default App;

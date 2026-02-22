@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-eco: 244 248 244;
+    --text-forest: 15 31 23;
+  }
+
+  body {
+    @apply bg-soil-light text-eco-950 transition-colors duration-500 font-sans selection:bg-eco-200;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  .dark body {
+    @apply bg-soil-dark text-stone-100;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/40 backdrop-blur-xl border border-white/40 shadow-sm;
+  }
+
+  .dark .glass {
+    @apply bg-eco-900/40 backdrop-blur-xl border border-eco-800/30;
+  }
+
+  .btn-eco {
+    @apply px-8 py-4 bg-eco-500 hover:bg-eco-600 text-white font-semibold rounded-2xl shadow-lg shadow-eco-500/20 transition-all hover:-translate-y-1 active:scale-95;
+  }
+
+  .badge-eco {
+    @apply px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-eco-100 text-eco-700 dark:bg-eco-800/50 dark:text-eco-300;
+  }
+
+  .organic-blob {
+    @apply absolute blur-3xl rounded-full opacity-20 filter;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-eco-50;
+}
+
+.dark ::-webkit-scrollbar-track {
+  @apply bg-eco-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-eco-200 rounded-full border-4 border-eco-50;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-eco-800 rounded-full border-4 border-eco-950;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-eco-300;
+}
+
+canvas {
+  touch-action: none;
+}
